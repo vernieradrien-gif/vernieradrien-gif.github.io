@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "fr.tmspc.livretspfmp",
+    "sha256_cert_fingerprints": ["CD:A8:85:2D:87:33:2A:6C:B9:59:A7:24:1C:1D:5C:6C:2A:89:29:61:FC:62:B2:4E:20:39:87:8C:D6:16:B9:3F"]
+  }
+}]

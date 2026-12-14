@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Livrets PFMP">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Livrets PFMP – TMSPC</title>
+<style>
+:root{--pri:#0f766e;--pri-d:#115e59;--pri-l:#ccfbf1;--bg:#f1f5f9;--card:#fff;--txt:#0f172a;--mut:#64748b;--bd:#e2e8f0;--warn:#b45309;--warn-l:#fef3c7;--err:#dc2626;--ok:#16a34a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+header.top{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.brand{display:flex;flex-direction:column;line-height:1.15}
+.brand b{font-size:18px}.brand span{font-size:12px;opacity:.85}
+.spacer{flex:1}
+.icon-btn{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:10px;min-width:44px;height:44px;font-size:22px;cursor:pointer}
+.pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+.pill.warn{background:#f59e0b;border-color:#f59e0b;color:#1f2937}
+main{max-width:1100px;margin:0 auto;padding:16px 14px 120px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 12px}
+h2 small{font-weight:400;color:var(--mut);font-size:14px}
+.btn{border:1px solid var(--bd);background:#fff;border-radius:12px;padding:10px 16px;min-height:46px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.primary:disabled{background:#94a3b8;border-color:#94a3b8;cursor:not-allowed}
+.btn.big{font-size:18px;padding:12px 20px;min-height:54px}
+.btn.full{width:100%}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--err);border-color:#fecaca;background:#fff}
+.mut{color:var(--mut)}
+.hint{color:var(--mut);font-size:14px;text-align:center}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut);font-weight:600}
+label.f input,label.f select,textarea{border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:17px;color:var(--txt);background:#fff;min-height:46px;font-weight:400}
+label.f input:focus,textarea:focus{outline:2px solid var(--pri);border-color:var(--pri)}
+label.f.req input:placeholder-shown{border-color:#fca5a5;background:#fff7f7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}}
+/* Accueil */
+.home-actions{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.home-actions input{flex:1;min-width:200px;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;font-size:17px;min-height:54px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.rec{text-align:left;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.rec:active{background:#f8fafc}
+.rec-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.rec-name{font-weight:700;font-size:17px}
+.rec-note{font-weight:800;font-size:18px;color:var(--pri);white-space:nowrap}
+.rec-meta{font-size:14px;color:var(--mut)}
+.tag{display:inline-block;background:var(--pri-l);color:var(--pri-d);border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin-right:4px}
+.prog{height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--pri)}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.empty b{display:block;font-size:20px;color:var(--txt);margin-bottom:6px}
+.home-foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+/* Choix situation */
+.sits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.sits{grid-template-columns:1fr}}
+.sit{border:2px solid var(--bd);border-radius:14px;padding:14px;background:#fff;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.sit b{font-size:17px}
+.sit .code{font-weight:800;color:var(--pri)}
+.sit span{font-size:14px;color:var(--mut)}
+.sit.on{border-color:var(--pri);background:#f0fdfa;box-shadow:0 0 0 3px var(--pri-l)}
+/* Édition */
+details.ident summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+details.ident summary::-webkit-details-marker{display:none}
+.ident-name{font-size:20px;font-weight:800}
+.ident-sub{color:var(--mut);font-size:14px}
+.ident-edit{margin-left:auto;color:var(--pri);font-weight:700;font-size:14px;white-space:nowrap}
+details.ident[open] .ident-edit{visibility:hidden}
+.ident-form{margin-top:14px}
+.comp-title{background:#fde047;border-radius:10px;padding:10px 14px;font-weight:700;margin:4px 0 10px}
+.sec{background:#e2efda;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;letter-spacing:.03em;margin:14px 0 8px;color:#365314}
+.crit{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:76px 1fr 1fr auto;gap:12px;align-items:center}
+.crit.done{border-color:#99f6e4;background:#fbfffe}
+.crit-code{font-weight:800;color:var(--pri-d);font-size:15px}
+.crit-code small{display:block;font-weight:600;color:var(--mut);font-size:12px;margin-top:2px}
+.crit-t{font-size:15px}
+.crit-i{font-size:14px;color:#334155;border-left:3px solid var(--bd);padding-left:10px}
+.lv{display:flex;gap:6px}
+.l{width:50px;height:50px;border-radius:12px;border:2px solid #cbd5e1;background:#fff;font-weight:800;font-size:18px;cursor:pointer}
+.l[data-v="NE"]{font-size:13px}
+.l.on[data-v="NE"]{background:#64748b;border-color:#64748b;color:#fff}
+.l.on[data-v="0"]{background:#dc2626;border-color:#dc2626;color:#fff}
+.l.on[data-v="1"]{background:#f97316;border-color:#f97316;color:#fff}
+.l.on[data-v="2"]{background:#84cc16;border-color:#84cc16;color:#fff}
+.l.on[data-v="3"]{background:#15803d;border-color:#15803d;color:#fff}
+@media (max-width:900px){.crit{grid-template-columns:64px 1fr}.crit-i{grid-column:2}.lv{grid-column:1/-1;justify-content:flex-end}}
+@media (max-width:520px){.crit{grid-template-columns:1fr}.crit-i{grid-column:1}.lv{justify-content:space-between}.l{flex:1}}
+.legend{font-size:13px;color:var(--mut);margin:0 0 10px}
+.seg{display:inline-flex;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:10px 18px;min-height:46px;font-weight:700;cursor:pointer;border-right:1px solid #cbd5e1}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--pri);color:#fff}
+.bilan-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:12px 0}
+.bignote{font-size:28px;font-weight:800;color:var(--pri)}
+textarea{width:100%;min-height:120px;resize:vertical}
+.sigs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.sigs{grid-template-columns:1fr}}
+.sig-box{border:1px solid var(--bd);border-radius:12px;padding:10px}
+.sig-box canvas{width:100%;height:130px;border:1px dashed #94a3b8;border-radius:8px;background:#fff;touch-action:none;display:block;margin-top:8px}
+.sig-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sig-head button{min-height:36px;padding:6px 12px}
+.warnbox{background:var(--warn-l);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600;margin-top:10px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid var(--bd);box-shadow:0 -4px 12px rgba(0,0,0,.06);padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.bar-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column;line-height:1.1}
+.stat span{font-size:12px;color:var(--mut);font-weight:600}
+.stat b{font-size:20px}
+.stat b.bad{color:var(--err)}
+.bar .btn{min-width:96px}
+/* Dialogue */
+dialog{border:0;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 28px);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(15,23,42,.5)}
+.dlg-in{padding:20px;max-height:85vh;overflow:auto}
+.dlg-in h3{margin:0 0 12px;font-size:19px}
+.dlg-in p{margin:8px 0}
+.dlg-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.dlg-actions.row{flex-direction:row;justify-content:flex-end;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:12px}
+hr{border:0;border-top:1px solid var(--bd);margin:18px 0}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+#print{display:none}
+.lockbar{background:#ecfdf5;border:2px solid #10b981;color:#065f46;border-radius:14px;padding:14px 16px;margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lockbar b{font-size:17px}
+.lockbar .spacer{flex:1}
+#view-edit.locked .lv,#view-edit.locked #bonus,#view-edit.locked canvas{pointer-events:none}
+#view-edit.locked .l:not(.on){opacity:.35}
+#view-edit.locked [data-clear],#view-edit.locked .only-draft{display:none!important}
+#view-edit.locked input,#view-edit.locked textarea,#view-edit.locked select{background:#f8fafc;color:#334155}
+.btn.save{background:#16a34a;border-color:#16a34a;color:#fff}
+.tag.lock{background:#dcfce7;color:#166534}.tag.draft{background:#fef3c7;color:#92400e}
+
+/* ---------- Impression / PDF ---------- */
+@page{size:A4 portrait;margin:9mm}
+@media print{
+  body{background:#fff}
+  #app,dialog,#toast{display:none!important}
+  #print{display:block!important}
+  #print *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+#print{font-family:Arial,Helvetica,sans-serif;color:#000;font-size:7.6pt;line-height:1.15}
+#print table{border-collapse:collapse;width:100%}
+#print td,#print th{border:1px solid #000;padding:1px 3px;vertical-align:middle}
+#print .pk{background:#fce4d6;font-weight:bold;text-align:center}
+#print .ph td{height:12pt}
+#print .c{text-align:center}
+#print .r{text-align:right}
+#print .b{font-weight:bold}
+#print .yel{background:#ffff00;font-weight:bold}
+#print .grn{background:#e2efda;font-size:7.5pt;font-weight:bold}
+#print .cy{background:#ddf4f8;text-align:center}
+#print .ne{background:#bfbfbf}
+#print .x{font-weight:bold;font-size:10pt;text-align:center;background:#c6efce}
+#print .w{border:0;color:#1d4ed8;text-align:center;width:13mm}
+#print .nob{border:0!important}
+#print .strike{text-decoration:line-through;color:#444;font-size:7.5pt}
+#print .chosen{color:#2f5597;font-weight:bold;font-size:10pt}
+#print .sum td{border:0;padding:1px 3px}
+#print .box{border:1px solid #000!important;font-weight:bold;text-align:center}
+#print .appr{background:#ffff99;border:1px solid #000;min-height:20mm;padding:3px 5px;margin-top:3px;white-space:pre-wrap}
+#print .sigimg{height:11mm;max-width:100%;display:block;margin:0 auto}
+#print .note{font-size:6.5pt;text-align:center;margin:3px 0}
+#print .gap{height:3mm}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <button id="btnBack" class="icon-btn" title="Retour" hidden>‹</button>
+    <div class="brand"><b>Livrets PFMP</b><span>Bac Pro MSPC · Terminale · E33</span></div>
+    <div class="spacer"></div>
+    <button id="syncPill" class="pill" title="Synchronisation Google Drive">…</button>
+    <button id="btnSettings" class="icon-btn" title="Réglages">⚙</button>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section id="view-home">
+      <div class="home-actions">
+        <input id="search" type="search" placeholder="🔍 Rechercher un élève, une entreprise…" autocomplete="off">
+        <button class="btn primary big" id="btnNew">＋ Nouvelle grille</button>
+      </div>
+      <div id="list" class="list"></div>
+      <div class="home-foot">
+        <button class="btn" id="btnExportAll">📊 Exporter toutes les grilles (Excel)</button>
+        <button class="btn" id="btnBackup">💾 Sauvegarde / Restauration</button>
+      </div>
+    </section>
+
+    <!-- NOUVELLE GRILLE -->
+    <section id="view-new" hidden>
+      <div class="card">
+        <h2>1. L'élève</h2>
+        <div id="reuseWrap" style="margin-bottom:12px" hidden>
+          <label class="f">Reprendre un élève déjà saisi (facultatif)
+            <select id="reuse"><option value="">— Nouvel élève —</option></select>
+          </label>
+        </div>
+        <div class="grid2">
+          <label class="f req">Nom *<input id="nNom" placeholder="Obligatoire" autocomplete="off" autocapitalize="characters"></label>
+          <label class="f req">Prénom *<input id="nPrenom" placeholder="Obligatoire" autocomplete="off" autocapitalize="words"></label>
+          <label class="f">N° candidat<input id="nNum" autocomplete="off" inputmode="numeric"></label>
+          <label class="f">Période<input id="nPeriode" list="periodes" placeholder="ex. PFMP 1" autocomplete="off"></label>
+          <label class="f">Entreprise<input id="nEntreprise" autocomplete="off"></label>
+          <label class="f">Tuteur (nom)<input id="nTuteur" autocomplete="off"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h2>2. La situation évaluée <small>— une seule grille, selon les activités réalisées</small></h2>
+        <div class="sits" id="sits"></div>
+      </div>
+      <button id="btnCreate" class="btn primary big full" disabled>Commencer l'évaluation →</button>
+      <p id="newHint" class="hint">Renseignez le nom, le prénom et choisissez une situation.</p>
+    </section>
+
+    <!-- ÉVALUATION -->
+    <section id="view-edit" hidden>
+      <div class="lockbar" id="lockBar" hidden>
+        <div><b>🔒 Fiche enregistrée</b><div id="lockTxt" style="font-size:14px"></div></div>
+        <div class="spacer"></div>
+        <button class="btn" id="btnRedo">↻ Refaire une nouvelle fiche pour cet élève</button>
+      </div>
+      <details class="card ident" id="identBox">
+        <summary>
+          <div><div class="ident-name" id="eName"></div><div class="ident-sub" id="eSub"></div></div>
+          <span class="ident-edit">✎ Modifier</span>
+        </summary>
+        <div class="ident-form">
+          <div class="grid2">
+            <label class="f req">Nom *<input data-f="nom" placeholder="Obligatoire" autocomplete="off" autocapitalize="characters"></label>
+            <label class="f req">Prénom *<input data-f="prenom" placeholder="Obligatoire" autocomplete="off"></label>
+            <label class="f">N° candidat<input data-f="num" autocomplete="off"></label>
+            <label class="f">Période<input data-f="periode" list="periodes" autocomplete="off"></label>
+            <label class="f">Entreprise<input data-f="entreprise" autocomplete="off"></label>
+            <label class="f">Tuteur (nom)<input data-f="tuteur" autocomplete="off"></label>
+            <label class="f">Date de l'évaluation<input data-f="date" type="date"></label>
+            <label class="f">Situation évaluée<select id="eGrille"></select></label>
+          </div>
+        </div>
+      </details>
+
+      <div class="card">
+        <p class="legend">Touchez un niveau pour chaque indicateur : <b>N.E</b> = non évalué · <b>0</b> à <b>3</b> = niveau atteint. Touchez à nouveau pour effacer. Les indicateurs non évalués ne comptent pas dans la note.</p>
+        <div id="crit"></div>
+      </div>
+
+      <div class="card">
+        <h2>Bilan</h2>
+        <div class="bilan-row">
+          <div class="stat"><span>Note brute (calcul automatique)</span><b id="bBrute">—</b></div>
+          <div>
+            <div class="mut" style="font-size:13px;font-weight:600;margin-bottom:4px">Bonification (réactivité, attitude pro.)</div>
+            <div class="seg" id="bonus"><button data-b="0">+0</button><button data-b="0.5">+0,5</button><button data-b="1">+1</button></div>
+          </div>
+          <div class="stat"><span>Note sur 12 proposée au jury</span><b class="bignote" id="bProp">—</b></div>
+        </div>
+        <div id="bWarn" class="warnbox" hidden></div>
+        <label class="f" style="margin-top:14px">Appréciation globale
+          <textarea id="appr" placeholder="Appréciation rédigée avec le tuteur…"></textarea>
+        </label>
+        <hr>
+        <h2>Correcteurs &amp; signatures</h2>
+        <div class="sigs">
+          <div class="sig-box">
+            <div class="sig-head"><label class="f" style="flex:1">Tuteur entreprise<input data-f="tuteur" autocomplete="off"></label></div>
+            <div class="sig-head" style="margin-top:8px"><span class="mut" style="font-size:13px">Signature</span><button class="btn" data-clear="sigTuteur">Effacer</button></div>
+            <canvas id="sigTuteur" width="600" height="180"></canvas>
+          </div>
+          <div class="sig-box">
+            <div class="sig-head"><label class="f" style="flex:1">Enseignant<input data-f="prof" autocomplete="off"></label></div>
+            <div class="sig-head" style="margin-top:8px"><span class="mut" style="font-size:13px">Signature</span><button class="btn" data-clear="sigProf">Effacer</button></div>
+            <canvas id="sigProf" width="600" height="180"></canvas>
+          </div>
+        </div>
+        <div class="only-draft">
+          <hr>
+          <button class="btn save big full" id="btnSave2">✔ Enregistrer la fiche (version définitive)</button>
+          <p class="hint">Une fois enregistrée, la fiche est conservée telle quelle et n'est plus modifiable.</p>
+        </div>
+        <hr>
+        <button class="btn danger" id="btnDelete">🗑 Supprimer cette grille</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="bar" id="bar" hidden>
+    <div class="bar-in">
+      <div class="stat"><span>Évalués</span><b id="sCount">0/0</b></div>
+      <div class="stat"><span>Couverture</span><b id="sTaux">0 %</b></div>
+      <div class="stat"><span>Note brute</span><b id="sBrute">—</b></div>
+      <div class="stat"><span>Proposée</span><b id="sProp">—</b></div>
+      <div class="spacer"></div>
+      <button class="btn" id="btnXls">📊 Excel</button>
+      <button class="btn primary" id="btnPdf">📄 PDF</button>
+      <button class="btn save only-draft" id="btnSave">✔ Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<datalist id="periodes"><option value="PFMP 1"><option value="PFMP 2"><option value="PFMP 3"><option value="PFMP 4"></datalist>
+<dialog id="dlg"><div class="dlg-in" id="dlgIn"></div></dialog>
+<div id="toast"></div>
+<div id="print"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   1. RÉFÉRENTIEL : les trois grilles du livret E33 (pondérations d'origine)
+   ===================================================================== */
+const EPREUVE = { code: 'E33', titre: "Participation à un projet d'amélioration continue sur un système et son environnement", coef: 4 };
+const SEC = 'APRÈS VALIDATION HIÉRARCHIQUE';
+const R_PEC = ["**Prendre en charge** la demande d'intervention", "Les indications portées sur la demande d'intervention et au plan de prévention sont comprises"];
+const R_RAS = ["**Rassembler et vérifier** les outillages et matériels nécessaires", "Les moyens rassemblés sont en bon état et adaptés à l'intervention"];
+const R_CONS = ["**Consigner** le système", "Le système est correctement consigné"];
+const R_DECONS = ["**Déconsigner** le système", "Le système est correctement déconsigné"];
+const R_MOY = "Les outillages et moyens de manutention sont mis en œuvre correctement en toute sécurité\n";
+const row = (c, t, i, w) => ({ c, t, i, w });
+
+const GRILLES = {
+  'C4.1': {
+    id: 'C4.1', num: '1ère situation', sit: 'Maintenance améliorative',
+    titre: 'Participer à des travaux de maintenance améliorative sur un bien et son environnement',
+    rows: [
+      row('C4.1.1', "**Observer et constater** le besoin d'une amélioration dans les domaines de la fiabilité et/ou la maintenabilité et/ou la sécurité intrinsèque d'un système sans changer la fonction d'origine", "Le besoin d'amélioration est identifié et pertinent après observation", 10),
+      row('C4.1.2', "**Formaliser** la solution d'amélioration (dans le but de la faire valider)", "La solution d'amélioration est formalisée (elle comporte des documents techniques, schémas, …)", 10),
+      row('C4.1.3', "**Proposer** une amélioration lors d'une réunion de progrès en équipe (en lien avec les aspects QHSE, productivité et maintenabilité)", "L'amélioration proposée est présentée en réunion\nLa présentation est structurée et contribue à l'amélioration du bien", 5),
+      { sec: SEC },
+      row('C4.1.4', ...R_PEC, 5),
+      row('C4.1.5', "**Étudier le démontage** : analyser les modes opératoires, les procédures ou réaliser la gamme de démontage (si nécessaire)", "L'analyse des modes opératoires, des procédures ou la gamme de démontage proposée permettent un démontage sans détérioration", 10),
+      row('C4.1.6', "**Vérifier la disponibilité** des composants nécessaires à l'amélioration, des consommables", "Les composants nécessaires à l'amélioration et les consommables sortis du magasin sont conformes", 5),
+      row('C4.1.7', ...R_RAS, 5),
+      row('C4.1.8', "**Participer à l'arrêt** du système dans le respect des procédures (si nécessaire)", "Le bien est arrêté conformément aux procédures", 5),
+      row('C1.4.7', ...R_CONS, 5),
+      row('C4.1.9', "**Mettre en œuvre, installer** la solution d'amélioration (composant, programme, logiciel) en respectant les procédures", R_MOY + "La solution d'amélioration est installée dans le respect des procédures", 10),
+      row('C1.4.9', ...R_DECONS, 5),
+      row('C4.1.10', "**Régler** la solution d'amélioration en respectant les procédures", "Les réglages et essais nécessaires sont correctement réalisés", 10),
+      row('C4.1.11', "**Contrôler, tester, vérifier** le bon fonctionnement de la solution d'amélioration", "Les contrôles et tests permettent de certifier que l'amélioration réalisée est conforme", 10),
+      row('C4.1.12', "**Participer à la remise en service** du système dans le respect des procédures (si nécessaire)", "Les performances du bien et de la matière d'œuvre sortante ou le service sont vérifiés et conformes", 5),
+    ]
+  },
+  'C4.2': {
+    id: 'C4.2', num: '2ème situation', sit: 'Modification',
+    titre: 'Participer à des modifications sur un bien et son environnement',
+    rows: [
+      { sec: SEC },
+      row('C4.2.1', ...R_PEC, 5),
+      row('C4.2.2', "**Étudier** le cahier des charges de la modification", "L'étude du cahier des charges de la modification est correcte et permet sa mise en œuvre", 10),
+      row('C4.2.3', "**Vérifier la disponibilité** des composants nécessaires à la modification, des consommables", "Les composants nécessaires à la modification et les consommables sortis du magasin ou commandés sont conformes", 5),
+      row('C4.2.4', ...R_RAS, 5),
+      row('C4.2.5', "**Participer à l'arrêt** du système dans le respect des procédures (si nécessaire)", "Le bien est arrêté conformément au cahier des charges", 10),
+      row('C1.4.7', ...R_CONS, 5),
+      row('C4.2.6', "**Mettre en œuvre, installer** la modification (composant, programme, logiciel) en respectant les procédures", R_MOY + "La modification (composant, programme, logiciel) est installée dans le respect des procédures", 20),
+      row('C1.4.9', ...R_DECONS, 5),
+      row('C4.2.7', "**Régler** la modification, programme, logiciel en respectant les procédures", "Les réglages et essais nécessaires sont correctement réalisés", 15),
+      row('C4.2.8', "**Contrôler, tester, vérifier** le bon fonctionnement de la modification", "Les contrôles et tests permettent de certifier que la modification réalisée est conforme aux exigences de fonctionnement du composant, du bien", 15),
+      row('C4.2.9', "**Participer à la remise en service** du système dans le respect des procédures (si nécessaire)", "Les performances du bien et de la matière d'œuvre sortante ou le service sont vérifiés et conformes au cahier des charges", 5),
+    ]
+  },
+  'C4.3': {
+    id: 'C4.3', num: '3ème situation', sit: 'Modernisation',
+    titre: 'Participer à des travaux de modernisation sur un bien et son environnement',
+    rows: [
+      { sec: SEC },
+      row('C4.3.1', ...R_PEC, 5),
+      row('C4.3.2', "**Analyser** le besoin de modernisation (en tenant compte des avancées technologiques pour satisfaire à de nouvelles exigences), les modes opératoires, les procédures ou réaliser la gamme de démontage (si nécessaire)", "L'analyse du besoin de modernisation, des modes opératoires, des procédures ou la gamme de démontage proposée permettent un démontage sans détérioration", 10),
+      row('C4.3.3', "**Vérifier la disponibilité** des composants nécessaires à la modernisation, des consommables", "Les composants nécessaires à la modernisation et les consommables sortis du magasin ou commandés sont conformes", 5),
+      row('C4.3.4', ...R_RAS, 5),
+      row('C4.3.5', "**Participer à l'arrêt** du système dans le respect des procédures (si nécessaire)", "Le système est arrêté conformément aux procédures", 5),
+      row('C1.4.7', ...R_CONS, 5),
+      row('C4.3.6', "**Mettre en œuvre, installer** la modernisation (composant, programme, logiciel) en respectant les procédures", R_MOY + "La modernisation (composant, programme, logiciel) est installée dans le respect des procédures", 20),
+      row('C1.4.9', ...R_DECONS, 5),
+      row('C4.3.7', "**Régler** la modernisation, programme, logiciel en respectant les procédures", "Les réglages et essais nécessaires sont correctement réalisés", 15),
+      row('C4.3.8', "**Contrôler, tester, vérifier** le bon fonctionnement de la modernisation", "Les contrôles et tests permettent de certifier que la modernisation réalisée est conforme aux attendus de fonctionnement du bien", 15),
+      row('C4.3.9', "**Participer à la remise en service** du système dans le respect des procédures (si nécessaire)", "Les performances du bien et de la matière d'œuvre sortante ou le service sont vérifiés et conformes au cahier des charges", 5),
+      row('C4.3.10', "**Analyser** les risques des nouvelles solutions technologiques sur le bien et son environnement et participer à la rédaction du nouveau plan de prévention", "La participation à la rédaction du nouveau plan de prévention des nouvelles solutions technologiques est productive", 5),
+    ]
+  }
+};
+const crits = g => g.rows.filter(r => r.c);
+
+/* =====================================================================
+   2. DONNÉES LOCALES (fonctionne hors ligne)
+   ===================================================================== */
+const KEY = 'livretsTMSPC.data.v1', SKEY = 'livretsTMSPC.settings.v1';
+let DB = safeParse(localStorage.getItem(KEY), { records: {} });
+let S = Object.assign({ prof: '', etab: 'Lycée Nelson Mandela', acad: 'Versailles', session: '2026-2027', clientId: '', folderId: '', fileId: '', lastSync: 0 }, safeParse(localStorage.getItem(SKEY), {}));
+function safeParse(s, d) { try { return s ? JSON.parse(s) : d; } catch (e) { return d; } }
+function saveDB() {
+  try { localStorage.setItem(KEY, JSON.stringify(DB)); }
+  catch (e) { toast('⚠ Mémoire de la tablette pleine : faites une sauvegarde.'); }
+}
+function saveS() { localStorage.setItem(SKEY, JSON.stringify(S)); }
+const live = () => Object.values(DB.records).filter(r => !r.deleted);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+function touch(rec) { rec.updatedAt = Date.now(); DB.records[rec.id] = rec; saveDB(); updatePill(); scheduleSync(); }
+
+/* =====================================================================
+   3. CALCUL DE LA NOTE (identique au livret)
+   taux = Σ poids des indicateurs évalués (0 à 3)
+   note brute = Σ(poids × niveau/3) / taux × 12
+   note proposée = note brute arrondie au ½ point + bonification (0 à 1), max 12
+   ===================================================================== */
+function calc(rec) {
+  const g = GRILLES[rec.grille]; let taux = 0, pts = 0, filled = 0, n = 0;
+  for (const r of crits(g)) {
+    n++; const v = rec.evals[r.c];
+    if (v === undefined || v === null) continue;
+    filled++;
+    if (v !== 'NE') { taux += r.w; pts += r.w * v / 3; }
+  }
+  const brute = taux > 0 ? pts / taux * 12 : null;
+  const arrondie = brute === null ? null : Math.round(brute * 2) / 2;
+  const prop = arrondie === null ? null : Math.min(12, arrondie + (rec.bonus || 0));
+  return { taux, brute, arrondie, prop, filled, n, recevable: taux >= 50 };
+}
+const fr = (x, d = 2) => x === null || x === undefined ? '—' : x.toLocaleString('fr-FR', { maximumFractionDigits: d });
+
+/* =====================================================================
+   4. OUTILS INTERFACE
+   ===================================================================== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+const plain = s => String(s).replace(/\*\*/g, '');
+const fullName = r => `${(r.nom || '').toUpperCase()} ${r.prenom || ''}`.trim();
+let toastT;
+function toast(m, ms = 2600) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
+function dialog(html, onReady) {
+  const d = $('#dlg'); $('#dlgIn').innerHTML = html;
+  d.querySelectorAll('[data-close]').forEach(b => b.onclick = () => d.close());
+  if (!d.open) d.showModal();
+  onReady && onReady(d);
+  return d;
+}
+function confirmBox(msg, okLabel = 'Confirmer', danger = false) {
+  return new Promise(res => {
+    const d = dialog(`<h3>${msg}</h3><div class="dlg-actions row"><button class="btn" data-close>Annuler</button><button class="btn ${danger ? 'danger' : 'primary'}" id="cOk">${okLabel}</button></div>`);
+    let ok = false; $('#cOk').onclick = () => { ok = true; d.close(); };
+    d.addEventListener('close', () => res(ok), { once: true });
+  });
+}
+function download(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const fileBase = r => `Livret_E33_${(r.nom || '').toUpperCase()}_${r.prenom || ''}_${r.grille}`.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9_.-]+/g, '_');
+
+/* =====================================================================
+   5. NAVIGATION
+   ===================================================================== */
+let cur = null; // grille ouverte
+function show(view) {
+  ['home', 'new', 'edit'].forEach(v => $('#view-' + v).hidden = v !== view);
+  $('#btnBack').hidden = view === 'home';
+  $('#bar').hidden = view !== 'edit';
+  if (view === 'home') { cur = null; renderList(); }
+  window.scrollTo(0, 0);
+}
+$('#btnBack').onclick = () => show('home');
+
+/* ---------- Accueil ---------- */
+function renderList() {
+  const q = $('#search').value.trim().toLowerCase();
+  const recs = live().filter(r => !q || [r.nom, r.prenom, r.entreprise, r.tuteur, r.periode, GRILLES[r.grille].sit].join(' ').toLowerCase().includes(q))
+    .sort((a, b) => (a.nom || '').localeCompare(b.nom || '', 'fr') || (a.prenom || '').localeCompare(b.prenom || '', 'fr') || b.updatedAt - a.updatedAt);
+  if (!live().length) {
+    $('#list').innerHTML = `<div class="empty" style="grid-column:1/-1"><b>Aucune grille pour l'instant</b>Touchez « ＋ Nouvelle grille » pour évaluer un élève avec son tuteur.</div>`;
+    return;
+  }
+  if (!recs.length) { $('#list').innerHTML = `<div class="empty" style="grid-column:1/-1">Aucun résultat.</div>`; return; }
+  $('#list').innerHTML = recs.map(r => {
+    const k = calc(r), g = GRILLES[r.grille];
+    return `<button class="rec" data-id="${r.id}">
+      <div class="rec-top"><div class="rec-name">${esc(fullName(r))}</div><div class="rec-note">${k.prop === null ? '—' : fr(k.prop) + '/12'}</div></div>
+      <div class="rec-meta">${r.locked ? '<span class="tag lock">🔒 Enregistrée</span>' : '<span class="tag draft">Brouillon</span>'}<span class="tag">${g.id}</span>${esc(g.sit)}${r.periode ? ' · ' + esc(r.periode) : ''}</div>
+      <div class="rec-meta">${esc(r.entreprise || 'Entreprise non renseignée')}${r.date ? ' · ' + new Date(r.date).toLocaleDateString('fr-FR') : ''}</div>
+      <div class="prog" title="${k.filled}/${k.n} indicateurs"><i style="width:${Math.round(k.filled / k.n * 100)}%"></i></div>
+    </button>`;
+  }).join('');
+}
+$('#search').oninput = renderList;
+$('#list').onclick = e => { const b = e.target.closest('.rec'); if (b) openRec(b.dataset.id); };
+
+/* ---------- Nouvelle grille ---------- */
+let newSit = null;
+$('#sits').innerHTML = Object.values(GRILLES).map(g => `<button class="sit" data-g="${g.id}"><span class="code">${g.id} · ${g.num}</span><b>${g.sit}</b><span>${g.titre}</span><span>${crits(g).length} indicateurs</span></button>`).join('');
+$('#sits').onclick = e => { const b = e.target.closest('.sit'); if (!b) return; newSit = b.dataset.g; $$('.sit').forEach(x => x.classList.toggle('on', x === b)); checkNew(); };
+['nNom', 'nPrenom'].forEach(id => $('#' + id).oninput = checkNew);
+function checkNew() {
+  const ok = $('#nNom').value.trim() && $('#nPrenom').value.trim() && newSit;
+  $('#btnCreate').disabled = !ok;
+  $('#newHint').textContent = ok ? '' : (!$('#nNom').value.trim() || !$('#nPrenom').value.trim()) ? 'Le nom et le prénom de l\'élève sont obligatoires.' : 'Choisissez la situation évaluée.';
+}
+$('#btnNew').onclick = () => {
+  ['nNom', 'nPrenom', 'nNum', 'nPeriode', 'nEntreprise', 'nTuteur'].forEach(id => $('#' + id).value = '');
+  newSit = null; $$('.sit').forEach(x => x.classList.remove('on'));
+  // élèves déjà connus
+  const seen = {}; live().forEach(r => { const k = fullName(r) + '|' + (r.num || ''); if (!seen[k] || seen[k].updatedAt < r.updatedAt) seen[k] = r; });
+  const opts = Object.values(seen).sort((a, b) => fullName(a).localeCompare(fullName(b), 'fr'));
+  $('#reuseWrap').hidden = !opts.length;
+  $('#reuse').innerHTML = '<option value="">— Nouvel élève —</option>' + opts.map(r => `<option value="${r.id}">${esc(fullName(r))}${r.entreprise ? ' — ' + esc(r.entreprise) : ''}</option>`).join('');
+  checkNew(); show('new'); $('#nNom').focus();
+};
+$('#reuse').onchange = () => {
+  const r = DB.records[$('#reuse').value]; if (!r) return;
+  $('#nNom').value = r.nom || ''; $('#nPrenom').value = r.prenom || ''; $('#nNum').value = r.num || '';
+  $('#nEntreprise').value = r.entreprise || ''; $('#nTuteur').value = r.tuteur || ''; checkNew();
+};
+$('#btnCreate').onclick = () => {
+  const rec = {
+    id: uid(), createdAt: Date.now(), grille: newSit, evals: {}, bonus: 0, appr: '', sigTuteur: '', sigProf: '',
+    nom: $('#nNom').value.trim().toUpperCase(), prenom: $('#nPrenom').value.trim(), num: $('#nNum').value.trim(),
+    periode: $('#nPeriode').value.trim(), entreprise: $('#nEntreprise').value.trim(), tuteur: $('#nTuteur').value.trim(),
+    prof: S.prof || '', date: today()
+  };
+  touch(rec); openRec(rec.id);
+};
+
+/* ---------- Évaluation ---------- */
+$('#eGrille').innerHTML = Object.values(GRILLES).map(g => `<option value="${g.id}">${g.id} — ${g.sit}</option>`).join('');
+function openRec(id) {
+  cur = DB.records[id]; if (!cur) return;
+  show('edit'); $('#identBox').open = false; renderEdit();
+}
+function renderEdit() {
+  const r = cur;
+  $$('#view-edit [data-f]').forEach(i => i.value = r[i.dataset.f] || '');
+  $('#eGrille').value = r.grille;
+  $('#appr').value = r.appr || '';
+  renderIdent(); renderCrit(); renderSummary();
+  loadSig('sigTuteur'); loadSig('sigProf');
+  renderLock();
+}
+const fmtDT = t => new Date(t).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' });
+function renderLock() {
+  const L = !!cur.locked;
+  $('#view-edit').classList.toggle('locked', L);
+  $('#bar').classList.toggle('locked', L);
+  $$('#bar .only-draft').forEach(b => b.hidden = L);
+  $('#lockBar').hidden = !L;
+  if (L) $('#lockTxt').textContent = `Le ${fmtDT(cur.lockedAt)} — cette fiche n'est plus modifiable.`;
+  $$('#view-edit input, #view-edit textarea, #view-edit select').forEach(i => i.disabled = L);
+}
+async function saveFinal() {
+  if (cur.locked || !needIdent(cur)) return;
+  const k = calc(cur), warn = [];
+  if (k.filled < k.n) warn.push(`${k.n - k.filled} indicateur(s) sans niveau ni N.E`);
+  if (k.taux < 50) warn.push(`taux de couverture ${fr(k.taux, 0)} % : note non recevable`);
+  if (!cur.sigTuteur) warn.push('pas de signature du tuteur');
+  if (!cur.sigProf) warn.push("pas de signature de l'enseignant");
+  const d = dialog(`<h3>✔ Enregistrer la fiche de ${esc(fullName(cur))} ?</h3>
+    <p>${GRILLES[cur.grille].id} · ${GRILLES[cur.grille].sit} — note proposée : <b>${k.prop === null ? '—' : fr(k.prop) + ' / 12'}</b></p>
+    ${warn.length ? `<div class="warnbox">⚠ Attention : ${warn.map(esc).join(' ; ')}.</div>` : ''}
+    <p><b>La fiche ne sera plus modifiable.</b> Pour corriger, il faudra refaire une nouvelle fiche.</p>
+    <div class="dlg-actions row"><button class="btn" data-close>Continuer la saisie</button><button class="btn save" id="okSave">Enregistrer définitivement</button></div>`);
+  $('#okSave').onclick = () => {
+    d.close(); cur.locked = true; cur.lockedAt = Date.now(); touch(cur); renderLock(); renderIdent();
+    window.scrollTo(0, 0); toast('🔒 Fiche enregistrée');
+  };
+}
+$('#btnSave').onclick = saveFinal; $('#btnSave2').onclick = saveFinal;
+$('#btnRedo').onclick = () => {
+  const r = cur; $('#btnNew').onclick();
+  $('#nNom').value = r.nom || ''; $('#nPrenom').value = r.prenom || ''; $('#nNum').value = r.num || '';
+  $('#nPeriode').value = r.periode || ''; $('#nEntreprise').value = r.entreprise || ''; $('#nTuteur').value = r.tuteur || '';
+  newSit = r.grille; $$('.sit').forEach(x => x.classList.toggle('on', x.dataset.g === r.grille)); checkNew();
+  toast("Nouvelle fiche : l'élève est repris, l'évaluation repart de zéro.", 3500);
+};
+function renderIdent() {
+  const r = cur, g = GRILLES[r.grille];
+  $('#eName').textContent = fullName(r) || '⚠ Nom et prénom obligatoires';
+  $('#eName').style.color = r.nom && r.prenom ? '' : 'var(--err)';
+  $('#eSub').textContent = [g.id + ' · ' + g.sit, r.periode, r.entreprise, r.num ? 'N° ' + r.num : ''].filter(Boolean).join(' · ');
+}
+function renderCrit() {
+  const g = GRILLES[cur.grille];
+  let h = `<div class="comp-title">${g.id} — ${esc(g.titre)} <span class="mut" style="font-weight:600">(${g.num} : ${g.sit} · coef. ${EPREUVE.coef})</span></div>`;
+  for (const r of g.rows) {
+    if (r.sec) { h += `<div class="sec">${r.sec}</div>`; continue; }
+    const v = cur.evals[r.c];
+    h += `<div class="crit${v !== undefined && v !== null ? ' done' : ''}" data-c="${r.c}">
+      <div class="crit-code">${r.c}<small>Poids ${r.w} %</small></div>
+      <div class="crit-t">${md(r.t)}</div>
+      <div class="crit-i">${md(r.i)}</div>
+      <div class="lv">${['NE', 0, 1, 2, 3].map(x => `<button class="l${v === x ? ' on' : ''}" data-v="${x}">${x === 'NE' ? 'N.E' : x}</button>`).join('')}</div>
+    </div>`;
+  }
+  $('#crit').innerHTML = h;
+}
+$('#crit').onclick = e => {
+  const b = e.target.closest('.l'); if (!b || cur.locked) return;
+  const box = b.closest('.crit'), c = box.dataset.c;
+  const v = b.dataset.v === 'NE' ? 'NE' : +b.dataset.v;
+  if (cur.evals[c] === v) delete cur.evals[c]; else cur.evals[c] = v;
+  box.querySelectorAll('.l').forEach(x => x.classList.toggle('on', x === b && cur.evals[c] !== undefined));
+  box.classList.toggle('done', cur.evals[c] !== undefined);
+  touch(cur); renderSummary();
+};
+function renderSummary() {
+  const k = calc(cur);
+  $('#sCount').textContent = `${k.filled}/${k.n}`;
+  $('#sTaux').textContent = fr(k.taux, 0) + ' %';
+  $('#sTaux').classList.toggle('bad', k.taux < 50);
+  $('#sBrute').textContent = k.brute === null ? '—' : fr(k.brute) + '/12';
+  $('#sProp').textContent = k.prop === null ? '—' : fr(k.prop) + '/12';
+  $('#bBrute').textContent = k.brute === null ? '—' : fr(k.brute) + ' / 12';
+  $('#bProp').textContent = k.prop === null ? '— / 12' : fr(k.prop) + ' / 12';
+  $$('#bonus button').forEach(b => b.classList.toggle('on', +b.dataset.b === (cur.bonus || 0)));
+  const w = $('#bWarn');
+  if (k.taux < 50) { w.hidden = false; w.textContent = `⚠ Taux de couverture des compétences : ${fr(k.taux, 0)} %. En dessous de 50 %, la note n'est pas recevable.`; }
+  else w.hidden = true;
+}
+$('#bonus').onclick = e => { const b = e.target.closest('button'); if (!b || cur.locked) return; cur.bonus = +b.dataset.b; touch(cur); renderSummary(); };
+$$('#view-edit [data-f]').forEach(inp => inp.addEventListener('input', () => {
+  if (cur.locked) return renderEdit();
+  const f = inp.dataset.f; cur[f] = f === 'nom' ? inp.value.toUpperCase() : inp.value;
+  $$(`#view-edit [data-f="${f}"]`).forEach(o => { if (o !== inp) o.value = cur[f]; });
+  if (f === 'prof' && inp.value.trim()) { S.prof = inp.value.trim(); saveS(); }
+  touch(cur); renderIdent();
+}));
+$('#appr').oninput = () => { if (cur.locked) return; cur.appr = $('#appr').value; touch(cur); };
+$('#eGrille').onchange = async () => {
+  if (cur.locked) return renderEdit();
+  const nv = $('#eGrille').value;
+  if (Object.keys(cur.evals).length && !await confirmBox('Changer de situation efface les niveaux déjà saisis. Continuer ?', 'Changer', true)) { $('#eGrille').value = cur.grille; return; }
+  cur.grille = nv; cur.evals = {}; touch(cur); renderIdent(); renderCrit(); renderSummary();
+};
+$('#btnDelete').onclick = async () => {
+  if (!await confirmBox(cur.locked ? `Supprimer la fiche ENREGISTRÉE de ${esc(fullName(cur))} ? Elle sera effacée de tous vos appareils.` : `Supprimer la grille de ${esc(fullName(cur))} ?`, 'Supprimer', true)) return;
+  cur.deleted = true; cur.evals = {}; cur.sigTuteur = cur.sigProf = ''; touch(cur); toast('Grille supprimée'); show('home');
+};
+
+/* ---------- Signatures au doigt / stylet ---------- */
+function setupSig(id) {
+  const cv = $('#' + id), ctx = cv.getContext('2d'); let drawing = false, last = null, dirty = false;
+  const pos = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * cv.width / b.width, (e.clientY - b.top) * cv.height / b.height]; };
+  cv.addEventListener('pointerdown', e => { if (!cur || cur.locked) return; drawing = true; last = pos(e); cv.setPointerCapture(e.pointerId); e.preventDefault(); });
+  cv.addEventListener('pointermove', e => {
+    if (!drawing) return; const p = pos(e);
+    ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#0b1f4d';
+    ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); last = p; dirty = true;
+  });
+  const end = () => { if (!drawing) return; drawing = false; if (dirty && cur) { cur[id] = cv.toDataURL('image/png'); touch(cur); dirty = false; } };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+}
+function loadSig(id) {
+  const cv = $('#' + id), ctx = cv.getContext('2d'); ctx.clearRect(0, 0, cv.width, cv.height);
+  if (cur && cur[id]) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0); im.src = cur[id]; }
+}
+setupSig('sigTuteur'); setupSig('sigProf');
+$$('[data-clear]').forEach(b => b.onclick = () => { if (cur.locked) return; const id = b.dataset.clear; cur[id] = ''; touch(cur); loadSig(id); });
+
+/* =====================================================================
+   6. EXPORT PDF (mise en page du livret, via « Enregistrer en PDF »)
+   ===================================================================== */
+function needIdent(r) {
+  if (r.nom && r.prenom) return true;
+  toast('⚠ Le nom et le prénom de l\'élève sont obligatoires avant l\'export.', 3500);
+  $('#identBox').open = true; $('#view-edit [data-f="nom"]').focus(); return false;
+}
+function printHtml(r) {
+  const g = GRILLES[r.grille], k = calc(r);
+  const sits = Object.values(GRILLES).map(x => x.id === g.id ? `<div class="chosen">${x.num} : ${x.sit}</div>` : `<div class="strike">${x.num} : ${x.sit}</div>`).join('<div class="strike" style="text-decoration:none">ou</div>');
+  let rows = '';
+  for (const it of g.rows) {
+    if (it.sec) { rows += `<tr><td class="nob"></td><td colspan="2" class="grn">${it.sec}</td><td colspan="5" class="grn"></td><td class="w"></td></tr>`; continue; }
+    const v = r.evals[it.c];
+    rows += `<tr><td class="cy">${it.c}</td><td>${md(it.t)}</td><td>${md(it.i)}</td>
+      <td class="ne c">${v === 'NE' ? '<b>X</b>' : ''}</td>${[0, 1, 2, 3].map(n => `<td class="${v === n ? 'x' : 'c'}" style="width:6mm">${v === n ? 'X' : ''}</td>`).join('')}
+      <td class="w">${it.w}%</td></tr>`;
+  }
+  const date = r.date ? new Date(r.date).toLocaleDateString('fr-FR') : '';
+  const sig = s => s ? `<img class="sigimg" src="${s}">` : '';
+  return `
+  <table class="ph">
+    <tr><td rowspan="4" class="pk" style="width:18mm">Bac Pro<br>MSPC</td><td class="c b" style="width:62mm">N° CANDIDAT : ${esc(r.num || '……………')}</td><td rowspan="2" class="c b">Établissement : ${esc(S.etab)}</td></tr>
+    <tr><td>Nom : <b>${esc((r.nom || '').toUpperCase())}</b></td></tr>
+    <tr><td>Prénom : <b>${esc(r.prenom || '')}</b></td><td rowspan="2" class="c b">ACADÉMIE DE : ${esc(S.acad.toUpperCase())}</td></tr>
+    <tr><td class="c b">Session : ${esc(S.session)}</td></tr>
+  </table>
+  <div style="font-size:7.5pt;margin:3px 0 0">${[r.periode && 'Période : ' + esc(r.periode), r.entreprise && 'Entreprise : ' + esc(r.entreprise), r.tuteur && 'Tuteur : ' + esc(r.tuteur)].filter(Boolean).join(' · ')}</div>
+  <div class="gap"></div>
+  <table>
+    <tr><td class="pk" style="width:18mm;font-size:11pt">${EPREUVE.code}<br>Pratique</td>
+      <td class="pk" style="font-size:10pt">${esc(EPREUVE.titre)}</td>
+      <td class="pk" style="width:62mm;font-weight:normal">${sits}</td>
+      <td class="pk" style="width:6mm;font-size:7pt">Coef.</td><td class="pk" style="width:6mm;color:#c00">${EPREUVE.coef}</td><td colspan="3" class="pk"></td>
+      <td class="w b" style="font-size:7pt">Poids de la compétence</td></tr>
+    <tr><td colspan="2" class="c b">Compétences évaluées</td><td class="c b"><i>Indicateurs d'évaluation</i></td>
+      <td class="c" style="font-size:7pt">N.E</td><td class="c">0</td><td class="c">1</td><td class="c">2</td><td class="c">3</td><td class="w"></td></tr>
+    <tr><td class="yel c">${g.id}</td><td colspan="2" class="yel">${esc(g.titre)}</td><td colspan="5" class="yel"></td><td class="w yel b">100%</td></tr>
+    ${rows}
+  </table>
+  <table class="sum" style="margin-top:4px">
+    <tr><td class="r">Taux pondéré de compétences et indicateurs évalués :</td><td class="c b" style="width:22mm;color:#1d4ed8">${fr(k.taux, 2)} %</td><td style="width:13mm"></td></tr>
+    <tr><td class="r">Note brute obtenue par calcul automatique (<span style="color:#c00">attention</span> si le taux de couverture des compétences est inférieur à 50 %, la note n'est pas recevable) :</td><td class="c b" style="${k.recevable ? '' : 'color:#c00'}">${k.brute === null ? '—' : fr(k.brute)} / 12</td><td></td></tr>
+    <tr><td class="r">Bonification décidée par les évaluateurs (+0 à +1 point) :</td><td class="c">+${fr(r.bonus || 0)}</td><td></td></tr>
+    <tr><td class="r">Note sur 12 proposée au jury* :</td><td class="box" style="font-size:10pt">${k.prop === null ? '' : fr(k.prop)} / 12</td><td></td></tr>
+    ${k.recevable ? '' : '<tr><td colspan="3" class="r" style="color:#c00;font-weight:bold">Taux de couverture inférieur à 50 % : note non recevable.</td></tr>'}
+  </table>
+  <div class="note" style="font-weight:bold">${r.locked ? 'Fiche enregistrée le ' + esc(fmtDT(r.lockedAt)) + ' — version définitive' : 'BROUILLON — fiche non enregistrée'}</div>
+  <div class="note">* La note proposée, arrondie au demi point, est décidée par les évaluateurs à partir de la note brute qui peut être modulée de + 0 à + 1 point en fonction de la réactivité du candidat ou de toute autre attitude professionnelle positive observée.</div>
+  <div class="appr"><b>Appréciation globale :</b>\n${esc(r.appr || '')}</div>
+  <div class="gap"></div>
+  <table>
+    <tr><th style="width:38%">Noms des correcteurs</th><th>Signatures</th><th style="width:22mm">Date</th></tr>
+    <tr><td>${esc(r.tuteur || '')}<br><span style="font-size:7pt">Tuteur entreprise</span></td><td class="c">${sig(r.sigTuteur)}</td><td class="c" rowspan="2">${date}</td></tr>
+    <tr><td>${esc(r.prof || '')}<br><span style="font-size:7pt">Enseignant</span></td><td class="c">${sig(r.sigProf)}</td></tr>
+  </table>`;
+}
+function exportPdf(r) {
+  if (!needIdent(r)) return;
+  $('#print').innerHTML = printHtml(r);
+  const old = document.title; document.title = fileBase(r);
+  const restore = () => { document.title = old; window.removeEventListener('afterprint', restore); };
+  window.addEventListener('afterprint', restore);
+  setTimeout(() => { window.print(); }, 150);
+}
+$('#btnPdf').onclick = () => {
+  if (!needIdent(cur)) return;
+  dialog(`<h3>📄 Export PDF</h3>
+    <p>La fenêtre d'impression va s'ouvrir avec la grille mise en page comme le livret.</p>
+    <p><b>Choisissez « Enregistrer au format PDF »</b> (ou « Enregistrer dans Drive ») comme imprimante.</p>
+    <p class="mut" style="font-size:14px">Nom de fichier proposé : ${esc(fileBase(cur))}.pdf</p>
+    <div class="dlg-actions row"><button class="btn" data-close>Annuler</button><button class="btn primary" id="goPdf">Ouvrir</button></div>`,
+    d => $('#goPdf').onclick = () => { d.close(); exportPdf(cur); });
+};
+
+/* =====================================================================
+   7. EXPORT EXCEL (.xlsx natif, formules et pondérations conservées)
+   ===================================================================== */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u) { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zip(files) { // fichiers non compressés (format ZIP « stored »)
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  const d = new Date(), time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const f of files) {
+    const name = enc.encode(f.name), data = typeof f.data === 'string' ? enc.encode(f.data) : f.data, crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, time, true); h.setUint16(12, date, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true);
+    h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+    parts.push(new Uint8Array(h.buffer), name, data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+    c.setUint16(12, time, true); c.setUint16(14, date, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true);
+    c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    central.push(new Uint8Array(c.buffer), name);
+    off += 30 + name.length + data.length;
+  }
+  const cdSize = central.reduce((s, p) => s + p.length, 0);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+const xe = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '');
+const col = n => { let s = ''; n++; while (n) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+
+class Styles {
+  constructor() {
+    this.fonts = []; this.fk = {};
+    this.fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>']; this.flk = {};
+    this.borders = ['<border><left/><right/><top/><bottom/><diagonal/></border>', '<border><left style="thin"><color auto="1"/></left><right style="thin"><color auto="1"/></right><top style="thin"><color auto="1"/></top><bottom style="thin"><color auto="1"/></bottom><diagonal/></border>'];
+    this.xfs = []; this.xk = {}; this.get({});
+  }
+  font(o) {
+    const k = [o.b, o.i, o.sz, o.color, o.strike].join('|');
+    if (!(k in this.fk)) { this.fk[k] = this.fonts.length; this.fonts.push(`<font>${o.b ? '<b/>' : ''}${o.i ? '<i/>' : ''}${o.strike ? '<strike/>' : ''}<sz val="${o.sz || 10}"/>${o.color ? `<color rgb="FF${o.color}"/>` : '<color theme="1"/>'}<name val="Arial"/><family val="2"/></font>`); }
+    return this.fk[k];
+  }
+  fill(c) {
+    if (!c) return 0;
+    if (!(c in this.flk)) { this.flk[c] = this.fills.length; this.fills.push(`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`); }
+    return this.flk[c];
+  }
+  get(o) {
+    const k = JSON.stringify(o); if (k in this.xk) return this.xk[k];
+    const al = (o.h || o.v || o.wrap) ? `<alignment${o.h ? ` horizontal="${o.h}"` : ''} vertical="${o.v || 'center'}"${o.wrap ? ' wrapText="1"' : ''}/>` : '';
+    this.xk[k] = this.xfs.length;
+    this.xfs.push(`<xf numFmtId="${o.nf || 0}" fontId="${this.font(o)}" fillId="${this.fill(o.fill)}" borderId="${o.bd ? 1 : 0}" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">${al}</xf>`);
+    return this.xk[k];
+  }
+  xml() {
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="0.00"/><numFmt numFmtId="165" formatCode="0.00&quot; / 12&quot;"/></numFmts><fonts count="${this.fonts.length}">${this.fonts.join('')}</fonts><fills count="${this.fills.length}">${this.fills.join('')}</fills><borders count="${this.borders.length}">${this.borders.join('')}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${this.xfs.length}">${this.xfs.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  }
+}
+class Sheet {
+  constructor(name) { this.name = name; this.rows = {}; this.merges = []; this.cols = []; this.hidden = new Set(); this.ht = {}; }
+  set(r, c, v, s = 0, f = null) { (this.rows[r] ??= {})[c] = { v, s, f }; }
+  box(r1, c1, r2, c2, v, s, f = null) { // cellule fusionnée avec bordures partout
+    for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) this.set(r, c, null, s);
+    this.set(r1, c1, v, s, f); if (r1 !== r2 || c1 !== c2) this.merges.push(`${col(c1)}${r1}:${col(c2)}${r2}`);
+  }
+  xml() {
+    const rich = v => { // **gras** → texte enrichi Excel
+      const runs = v.split(/(\*\*.+?\*\*)/).filter(Boolean);
+      return '<is>' + runs.map(p => p.startsWith('**') ? `<r><rPr><b/><sz val="9"/><rFont val="Arial"/></rPr><t xml:space="preserve">${xe(p.slice(2, -2))}</t></r>` : `<r><rPr><sz val="9"/><rFont val="Arial"/></rPr><t xml:space="preserve">${xe(p)}</t></r>`).join('') + '</is>';
+    };
+    const rowsXml = Object.keys(this.rows).map(Number).sort((a, b) => a - b).map(r => {
+      const cells = Object.keys(this.rows[r]).map(Number).sort((a, b) => a - b).map(c => {
+        const { v, s, f } = this.rows[r][c], ref = col(c) + r;
+        if (f !== null) {
+          if (typeof v === 'number') return `<c r="${ref}" s="${s}"><f>${xe(f)}</f><v>${v}</v></c>`;
+          return `<c r="${ref}" s="${s}" t="str"><f>${xe(f)}</f><v>${xe(v ?? '')}</v></c>`;
+        }
+        if (v === null || v === undefined || v === '') return `<c r="${ref}" s="${s}"/>`;
+        if (typeof v === 'number') return `<c r="${ref}" s="${s}"><v>${v}</v></c>`;
+        if (v.includes('**')) return `<c r="${ref}" s="${s}" t="inlineStr">${rich(v)}</c>`;
+        return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`;
+      }).join('');
+      return `<row r="${r}"${this.ht[r] ? ` ht="${this.ht[r]}" customHeight="1"` : ''}>${cells}</row>`;
+    }).join('');
+    const cols = this.cols.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"${this.hidden.has(i) ? ' hidden="1"' : ''}/>`).join('');
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" zoomScale="100"/></sheetViews><sheetFormatPr defaultRowHeight="13"/>${cols ? `<cols>${cols}</cols>` : ''}<sheetData>${rowsXml}</sheetData>${this.merges.length ? `<mergeCells count="${this.merges.length}">${this.merges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells>` : ''}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/></worksheet>`;
+  }
+}
+function workbook(sheets, st) {
+  const files = [
+    { name: '[Content_Types].xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>` },
+    { name: '_rels/.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>` },
+    { name: 'xl/workbook.xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>${sheets.map((s, i) => `<sheet name="${xe(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>` },
+    { name: 'xl/_rels/workbook.xml.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>` },
+    { name: 'xl/styles.xml', data: st.xml() },
+    ...sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: s.xml() }))
+  ];
+  return zip(files);
+}
+// estimation de la hauteur des lignes à texte renvoyé à la ligne
+const lines = (txt, width) => String(txt || '').split('\n').reduce((n, l) => n + Math.max(1, Math.ceil(plain(l).length * 1.08 / width)), 0);
+
+function gridSheet(st, r, name) {
+  const g = GRILLES[r.grille], k = calc(r), sh = new Sheet(name);
+  sh.cols = [10, 46, 46, 5, 5, 5, 5, 5, 11, 8, 9, 9]; [9, 10, 11].forEach(c => sh.hidden.add(c));
+  const S_ = o => st.get(Object.assign({ bd: 1, v: 'center' }, o));
+  const sKey = S_({ b: 1, fill: 'FCE4D6', h: 'center', wrap: 1 }), sLbl = S_({ b: 1, fill: 'F2F2F2' }), sVal = S_({ b: 1 }), sTxt = S_({ h: 'center', b: 1, wrap: 1 });
+  const sHead = S_({ b: 1, h: 'center', wrap: 1 }), sHeadI = S_({ b: 1, i: 1, h: 'center' }), sYel = S_({ b: 1, fill: 'FFFF00', wrap: 1 }), sYelC = S_({ b: 1, fill: 'FFFF00', h: 'center' });
+  const sYelP = S_({ b: 1, fill: 'FFFF00', h: 'center', nf: 9, color: '1F3FBF' }), sSec = S_({ b: 1, sz: 8, fill: 'E2EFDA' });
+  const sCode = S_({ fill: 'DDF4F8', h: 'center' }), sWrap = S_({ wrap: 1, sz: 9 }), sNE = S_({ fill: 'BFBFBF', h: 'center', b: 1 }), sBox = S_({ h: 'center' });
+  const sX = S_({ fill: 'C6EFCE', h: 'center', b: 1, sz: 11 }), sW = S_({ h: 'center', nf: 9, color: '1F3FBF' }), sHelp = st.get({ h: 'center', color: '808080', sz: 8 });
+  const sR = st.get({ h: 'right', wrap: 1, sz: 9, v: 'center' }), sPct = st.get({ b: 1, h: 'center', nf: 10, color: '1F3FBF', v: 'center' });
+  const sNum = st.get({ b: 1, h: 'center', nf: 164, v: 'center' }), sN12 = st.get({ b: 1, h: 'center', nf: 165, v: 'center' }), sNumBox = S_({ b: 1, h: 'center', nf: 165, sz: 12, fill: 'DDEBF7' }), sSmall = st.get({ sz: 8, wrap: 1, h: 'center', v: 'center', i: 1 });
+  const sApprH = S_({ b: 1, fill: 'FFFF99' }), sAppr = S_({ fill: 'FFFF99', wrap: 1, v: 'top' }), sWarn = st.get({ b: 1, color: 'C00000', h: 'right', v: 'center' });
+
+  // En-tête candidat
+  sh.box(1, 0, 4, 0, 'Bac Pro\nMSPC', sKey);
+  sh.box(1, 1, 1, 1, 'N° CANDIDAT : ' + (r.num || '……………'), sTxt);
+  sh.box(2, 1, 2, 1, 'Nom : ' + (r.nom || '').toUpperCase(), sVal);
+  sh.box(3, 1, 3, 1, 'Prénom : ' + (r.prenom || ''), sVal);
+  sh.box(4, 1, 4, 1, 'Session : ' + S.session, sTxt);
+  sh.box(1, 2, 2, 8, 'Établissement : ' + S.etab, sTxt);
+  sh.box(3, 2, 4, 8, 'ACADÉMIE DE : ' + S.acad.toUpperCase(), sTxt);
+  sh.box(5, 0, 5, 0, 'Entreprise', sLbl); sh.box(5, 1, 5, 1, r.entreprise || '', S_({}));
+  sh.box(5, 2, 5, 8, 'Tuteur : ' + (r.tuteur || '') + (r.periode ? '   ·   Période : ' + r.periode : ''), S_({}));
+  // Bloc épreuve
+  let n = 7;
+  const sitTxt = Object.values(GRILLES).map(x => x.id === g.id ? `► ${x.num} : ${x.sit}` : `(${x.num} : ${x.sit})`).join('\n');
+  sh.box(n, 0, n, 0, EPREUVE.code + '\nPratique', S_({ b: 1, sz: 12, fill: 'FCE4D6', h: 'center', wrap: 1 }));
+  sh.box(n, 1, n, 1, EPREUVE.titre, S_({ b: 1, sz: 11, fill: 'FCE4D6', h: 'center', wrap: 1 }));
+  sh.box(n, 2, n, 2, sitTxt, S_({ fill: 'FCE4D6', h: 'center', wrap: 1, color: '2F5597', b: 1 }));
+  sh.box(n, 3, n, 4, 'Coef.', S_({ fill: 'FCE4D6', h: 'center', sz: 8 }));
+  sh.box(n, 5, n, 7, EPREUVE.coef, S_({ fill: 'FCE4D6', h: 'center', b: 1, color: 'C00000' }));
+  sh.set(n, 8, 'Poids de la compétence', st.get({ b: 1, sz: 8, color: '1F3FBF', h: 'center', wrap: 1, v: 'center' }));
+  sh.ht[n] = 48; n++;
+  sh.box(n, 0, n, 1, 'Compétences évaluées', sHead); sh.set(n, 2, "Indicateurs d'évaluation", sHeadI);
+  ['N.E', 0, 1, 2, 3].forEach((x, i) => sh.set(n, 3 + i, x, sBox));
+  sh.set(n, 8, 'Poids', st.get({ b: 1, h: 'center', color: '1F3FBF', v: 'center' }));
+  sh.set(n, 9, 'Niveau', sHelp); sh.set(n, 10, 'Poids évalué', sHelp); sh.set(n, 11, 'Points', sHelp);
+  n++;
+  const rowTitle = n;
+  sh.set(n, 0, g.id, sYelC); sh.box(n, 1, n, 7, g.titre, sYel);
+  n++;
+  const first = n;
+  for (const it of g.rows) {
+    if (it.sec) { sh.set(n, 0, null, sCode); sh.box(n, 1, n, 7, it.sec, sSec); n++; continue; }
+    const v = r.evals[it.c];
+    sh.set(n, 0, it.c, sCode); sh.set(n, 1, it.t, sWrap); sh.set(n, 2, it.i, sWrap);
+    sh.set(n, 3, v === 'NE' ? 'X' : null, sNE);
+    [0, 1, 2, 3].forEach(x => sh.set(n, 4 + x, v === x ? 'X' : null, v === x ? sX : sBox));
+    sh.set(n, 8, it.w / 100, sW);
+    const lvl = typeof v === 'number' ? v : '';
+    sh.set(n, 9, lvl, sHelp, `IF(H${n}<>"",3,IF(G${n}<>"",2,IF(F${n}<>"",1,IF(E${n}<>"",0,""))))`);
+    sh.set(n, 10, lvl === '' ? '' : it.w / 100, sHelp, `IF(J${n}="","",I${n})`);
+    sh.set(n, 11, lvl === '' ? '' : it.w / 100 * lvl / 3, sHelp, `IF(J${n}="","",I${n}*J${n}/3)`);
+    sh.ht[n] = Math.max(lines(it.t, 46), lines(it.i, 46)) * 12 + 6;
+    n++;
+  }
+  const last = n - 1;
+  sh.set(rowTitle, 8, 1, sYelP, `SUM(I${first}:I${last})`);
+  n++;
+  const rT = n, rB = n + 1, rBo = n + 2, rP = n + 3;
+  const K = `K${first}:K${last}`, L = `L${first}:L${last}`;
+  sh.box(rT, 0, rT, 7, 'Taux pondéré de compétences et indicateurs évalués :', sR);
+  sh.set(rT, 8, k.taux / 100, sPct, `SUM(${K})`);
+  sh.box(rB, 0, rB, 7, "Note brute obtenue par calcul automatique (attention : si le taux de couverture des compétences est inférieur à 50 %, la note n'est pas recevable) :", sR);
+  sh.set(rB, 8, k.brute === null ? '' : k.brute, sN12, `IF(SUM(${K})=0,"",SUM(${L})/SUM(${K})*12)`);
+  sh.ht[rB] = 26;
+  sh.box(rBo, 0, rBo, 7, 'Bonification décidée par les évaluateurs (+0 à +1 point) :', sR);
+  sh.set(rBo, 8, r.bonus || 0, sNum);
+  sh.box(rP, 0, rP, 7, 'Note sur 12 proposée au jury* :', st.get({ h: 'right', b: 1, v: 'center' }));
+  sh.set(rP, 8, k.prop === null ? '' : k.prop, sNumBox, `IF(I${rB}="","",MIN(12,ROUND(I${rB}*2,0)/2+I${rBo}))`);
+  sh.ht[rP] = 20;
+  n = rP + 1;
+  sh.box(n, 0, n, 8, k.recevable ? '' : "Taux de couverture inférieur à 50 % : la note n'est pas recevable.", sWarn, `IF(I${rT}<0.5,"Taux de couverture inférieur à 50 % : la note n'est pas recevable.","")`);
+  n++;
+  sh.box(n, 0, n, 8, '* La note proposée, arrondie au demi point, est décidée par les évaluateurs à partir de la note brute qui peut être modulée de + 0 à + 1 point en fonction de la réactivité du candidat ou de toute autre attitude professionnelle positive observée.', sSmall);
+  sh.ht[n] = 26; n += 2;
+  sh.box(n, 0, n, 8, 'Appréciation globale :', sApprH); n++;
+  sh.box(n, 0, n, 8, r.appr || '', sAppr); sh.ht[n] = Math.max(70, lines(r.appr, 150) * 13 + 8); n += 2;
+  sh.box(n, 0, n, 1, 'Noms des correcteurs', sHead); sh.box(n, 2, n, 7, 'Signatures', sHead); sh.set(n, 8, 'Date', sHead); n++;
+  const dt = r.date ? new Date(r.date).toLocaleDateString('fr-FR') : '';
+  [[r.tuteur, 'Tuteur entreprise', r.sigTuteur], [r.prof, 'Enseignant', r.sigProf]].forEach(([nm, q, sg]) => {
+    sh.box(n, 0, n, 1, `${nm || ''} (${q})`, S_({})); sh.box(n, 2, n, 7, sg ? 'Signé sur tablette (voir PDF)' : '', S_({ i: 1, color: '808080', h: 'center' }));
+    sh.set(n, 8, dt, S_({ h: 'center' })); sh.ht[n] = 22; n++;
+  });
+  n++; sh.box(n, 0, n, 8, r.locked ? 'Fiche enregistrée le ' + fmtDT(r.lockedAt) + ' — version définitive' : 'BROUILLON — fiche non enregistrée', st.get({ b: 1, i: 1, color: r.locked ? '166534' : 'C00000' }));
+  sh.ht[1] = sh.ht[2] = sh.ht[3] = sh.ht[4] = 18;
+  return sh;
+}
+function summarySheet(st, recs) {
+  const sh = new Sheet('Récapitulatif');
+  sh.cols = [18, 16, 13, 12, 26, 22, 26, 11, 11, 10, 13, 12, 12];
+  const h = st.get({ b: 1, bd: 1, fill: 'FCE4D6', h: 'center', wrap: 1, v: 'center' }), c = st.get({ bd: 1, v: 'center' }), pc = st.get({ bd: 1, nf: 9, h: 'center' }), nu = st.get({ bd: 1, nf: 164, h: 'center' }), nb = st.get({ bd: 1, nf: 164, h: 'center', b: 1 });
+  sh.box(1, 0, 1, 11, `Livrets PFMP — Bac Pro MSPC — E33 — ${S.etab} — Session ${S.session}`, st.get({ b: 1, sz: 13 }));
+  ['Nom', 'Prénom', 'N° candidat', 'Période', 'Entreprise', 'Tuteur', 'Situation', 'Taux évalué', 'Note brute', 'Bonif.', 'Note proposée /12', 'Date', 'Statut'].forEach((t, i) => sh.set(3, i, t, h));
+  sh.ht[3] = 30;
+  recs.forEach((r, i) => {
+    const k = calc(r), g = GRILLES[r.grille], n = 4 + i;
+    [r.nom.toUpperCase(), r.prenom, r.num || '', r.periode || '', r.entreprise || '', r.tuteur || '', `${g.id} ${g.sit}`].forEach((v, j) => sh.set(n, j, v, c));
+    sh.set(n, 7, k.taux / 100, pc); sh.set(n, 8, k.brute ?? '', nu); sh.set(n, 9, r.bonus || 0, nu); sh.set(n, 10, k.prop ?? '', nb);
+    sh.set(n, 11, r.date ? new Date(r.date).toLocaleDateString('fr-FR') : '', c);
+    sh.set(n, 12, r.locked ? 'Enregistrée' : 'Brouillon', c);
+  });
+  return sh;
+}
+function xlsxFor(recs) {
+  const st = new Styles(), used = new Set();
+  const sheets = recs.length > 1 ? [summarySheet(st, recs)] : [];
+  if (recs.length > 1) used.add('Récapitulatif');
+  for (const r of recs) {
+    let base = `${r.nom.toUpperCase()} ${r.prenom}`.replace(/[\\/?*\[\]:]/g, '').slice(0, 24) + ' ' + r.grille.replace('.', '');
+    let nm = base.slice(0, 31), i = 2; while (used.has(nm.toLowerCase())) nm = (base.slice(0, 27) + ' (' + i++ + ')');
+    used.add(nm.toLowerCase()); sheets.push(gridSheet(st, r, nm));
+  }
+  return workbook(sheets, st);
+}
+async function exportChoice(blob, name, mime) {
+  const canShare = navigator.canShare && (() => { try { return navigator.canShare({ files: [new File([blob], name, { type: mime })] }); } catch (e) { return false; } })();
+  const drive = !!S.clientId && navigator.onLine;
+  dialog(`<h3>📊 ${esc(name)}</h3><p class="mut">Fichier Excel prêt (pondérations et formules de calcul conservées).</p>
+    <div class="dlg-actions">
+      <button class="btn primary big" id="xDl">⬇ Télécharger</button>
+      ${canShare ? '<button class="btn big" id="xSh">📤 Partager / Enregistrer dans…</button>' : ''}
+      ${drive ? '<button class="btn big" id="xDr">☁ Envoyer dans mon Google Drive</button>' : ''}
+      <button class="btn ghost" data-close>Fermer</button>
+    </div>`, d => {
+    $('#xDl').onclick = () => { download(blob, name); d.close(); };
+    if (canShare) $('#xSh').onclick = async () => { try { await navigator.share({ files: [new File([blob], name, { type: mime })], title: name }); d.close(); } catch (e) { } };
+    if (drive) $('#xDr').onclick = async () => {
+      d.close(); toast('Envoi vers Google Drive…');
+      try { await driveUpsert(name, mime, blob); toast('✓ Fichier enregistré dans Drive › « Livrets PFMP TMSPC »', 3500); }
+      catch (e) { console.error(e); toast('Échec de l\'envoi vers Drive : ' + (e.message || e), 4000); }
+    };
+  });
+}
+const XMIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+$('#btnXls').onclick = () => { if (!needIdent(cur)) return; exportChoice(xlsxFor([cur]), fileBase(cur) + '.xlsx', XMIME); };
+$('#btnExportAll').onclick = () => {
+  const recs = live().filter(r => r.nom && r.prenom).sort((a, b) => fullName(a).localeCompare(fullName(b), 'fr'));
+  if (!recs.length) return toast('Aucune grille à exporter.');
+  exportChoice(xlsxFor(recs), `Livrets_E33_TMSPC_${today()}.xlsx`, XMIME);
+};
+
+/* =====================================================================
+   8. SYNCHRONISATION GOOGLE DRIVE
+   Un fichier « Livrets_PFMP_TMSPC_synchro.json » dans le dossier Drive
+   « Livrets PFMP TMSPC ». Fusion grille par grille : la plus récente gagne.
+   ===================================================================== */
+const SCOPE = 'https://www.googleapis.com/auth/drive.file', FOLDER = 'Livrets PFMP TMSPC', SYNCFILE = 'Livrets_PFMP_TMSPC_synchro.json';
+let token = safeParse(sessionStorage.getItem('gtok'), null), syncing = false, syncErr = '', syncTimer;
+function loadGis() {
+  return new Promise((res, rej) => {
+    if (window.google?.accounts?.oauth2) return res();
+    const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+    s.onload = () => res(); s.onerror = () => rej(new Error('Impossible de charger la connexion Google'));
+    document.head.appendChild(s);
+  });
+}
+const tokenOk = () => token && Date.now() < token.exp - 60000;
+async function getToken(interactive) {
+  if (tokenOk()) return token.v;
+  if (!interactive) throw new Error('needAuth');
+  await loadGis();
+  return new Promise((res, rej) => {
+    const tc = google.accounts.oauth2.initTokenClient({
+      client_id: S.clientId, scope: SCOPE,
+      callback: r => {
+        if (r.error) return rej(new Error(r.error_description || r.error));
+        token = { v: r.access_token, exp: Date.now() + r.expires_in * 1000 }; sessionStorage.setItem('gtok', JSON.stringify(token)); res(token.v);
+      },
+      error_callback: e => rej(new Error(e.message || e.type || 'Connexion annulée'))
+    });
+    tc.requestAccessToken({ prompt: '' });
+  });
+}
+async function gapi(url, opt = {}) {
+  const t = await getToken(false);
+  const res = await fetch(url, Object.assign({}, opt, { headers: Object.assign({ Authorization: 'Bearer ' + t }, opt.headers || {}) }));
+  if (res.status === 401) { token = null; sessionStorage.removeItem('gtok'); throw new Error('needAuth'); }
+  if (!res.ok) { const e = new Error('Drive ' + res.status); e.status = res.status; throw e; }
+  return res;
+}
+async function folderId() {
+  if (S.folderId) {
+    try { const r = await (await gapi(`https://www.googleapis.com/drive/v3/files/${S.folderId}?fields=id,trashed`)).json(); if (!r.trashed) return S.folderId; } catch (e) { if (e.message === 'needAuth') throw e; }
+  }
+  const q = encodeURIComponent(`name='${FOLDER}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+  const r = await (await gapi(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)&spaces=drive`)).json();
+  if (r.files.length) S.folderId = r.files[0].id;
+  else {
+    const c = await (await gapi('https://www.googleapis.com/drive/v3/files?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: FOLDER, mimeType: 'application/vnd.google-apps.folder' }) })).json();
+    S.folderId = c.id;
+  }
+  saveS(); return S.folderId;
+}
+async function findFile(name, parent) {
+  const q = encodeURIComponent(`name='${name.replace(/'/g, "\\'")}' and '${parent}' in parents and trashed=false`);
+  const r = await (await gapi(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)&spaces=drive`)).json();
+  return r.files[0]?.id || null;
+}
+async function driveUpsert(name, mime, blob, knownId) {
+  if (!tokenOk()) await getToken(true);
+  const parent = await folderId();
+  const id = knownId || await findFile(name, parent);
+  if (id) {
+    await gapi(`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': mime }, body: blob });
+    return id;
+  }
+  const b = 'livret' + Date.now();
+  const body = new Blob([`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name, parents: [parent] })}\r\n--${b}\r\nContent-Type: ${mime}\r\n\r\n`, blob, `\r\n--${b}--`]);
+  const r = await (await gapi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + b }, body })).json();
+  return r.id;
+}
+function mergeIn(remote) {
+  let changed = 0;
+  for (const [id, rr] of Object.entries(remote.records || {})) {
+    const lr = DB.records[id];
+    if (lr && lr.locked && !rr.locked && !rr.deleted) continue;            // fiche enregistrée : jamais remplacée par un brouillon
+    if (!lr || (rr.locked && !lr.locked && !lr.deleted) || (rr.updatedAt || 0) > (lr.updatedAt || 0)) { DB.records[id] = rr; changed++; }
+  }
+  if (changed) {
+    saveDB();
+    if (cur && DB.records[cur.id] !== cur) { cur = DB.records[cur.id]; if (cur.deleted) show('home'); else renderEdit(); }
+    if (!$('#view-home').hidden) renderList();
+  }
+  return changed;
+}
+async function syncNow(interactive) {
+  if (!S.clientId) { if (interactive) openSettings(); return; }
+  if (!navigator.onLine) { if (interactive) toast('Pas de connexion : la synchronisation se fera plus tard.'); return; }
+  if (syncing) return;
+  syncing = true; syncErr = ''; updatePill();
+  try {
+    if (interactive && !tokenOk()) await getToken(true);
+    const parent = await folderId();
+    let fid = S.fileId;
+    if (fid) { try { await gapi(`https://www.googleapis.com/drive/v3/files/${fid}?fields=id`); } catch (e) { if (e.message === 'needAuth') throw e; fid = null; } }
+    if (!fid) fid = await findFile(SYNCFILE, parent);
+    let got = 0;
+    if (fid) { const remote = await (await gapi(`https://www.googleapis.com/drive/v3/files/${fid}?alt=media`)).json(); got = mergeIn(remote); }
+    const stamp = Date.now();
+    S.fileId = await driveUpsert(SYNCFILE, 'application/json', new Blob([JSON.stringify({ app: 'livrets-pfmp-tmspc', version: 1, savedAt: stamp, records: DB.records })], { type: 'application/json' }), fid);
+    S.lastSync = stamp; saveS();
+    if (interactive) toast(got ? `✓ Synchronisé (${got} grille(s) récupérée(s) du Drive)` : '✓ Synchronisé avec Google Drive');
+  } catch (e) {
+    console.error(e);
+    syncErr = e.message === 'needAuth' ? 'auth' : (e.message || 'erreur');
+    if (interactive && syncErr !== 'auth') toast('Échec de la synchronisation : ' + syncErr, 4000);
+  } finally { syncing = false; updatePill(); }
+}
+function scheduleSync() { clearTimeout(syncTimer); if (S.clientId && tokenOk()) syncTimer = setTimeout(() => syncNow(false), 5000); }
+const pending = () => Object.values(DB.records).filter(r => (r.updatedAt || 0) > (S.lastSync || 0)).length;
+function updatePill() {
+  const p = $('#syncPill'), n = pending(); p.classList.remove('warn');
+  if (!S.clientId) { p.textContent = n ? `💾 ${n} non sauvegardée(s)` : '💾 Local'; p.title = 'Synchronisation Drive non configurée — toucher pour la configurer'; if (n) p.classList.add('warn'); return; }
+  if (syncing) { p.textContent = '⟳ Synchronisation…'; return; }
+  if (!navigator.onLine) { p.textContent = n ? `✈ Hors ligne · ${n} à synchroniser` : '✈ Hors ligne'; return; }
+  if (syncErr === 'auth' || (!tokenOk() && n)) { p.textContent = `☁ Synchroniser${n ? ' (' + n + ')' : ''}`; p.classList.add('warn'); return; }
+  if (syncErr) { p.textContent = '⚠ Erreur Drive – réessayer'; p.classList.add('warn'); return; }
+  p.textContent = n ? `☁ ${n} à synchroniser` : `☁ Synchronisé ${S.lastSync ? new Date(S.lastSync).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : ''}`;
+}
+$('#syncPill').onclick = () => S.clientId ? syncNow(true) : openSettings();
+window.addEventListener('online', () => { updatePill(); if (tokenOk()) syncNow(false); });
+window.addEventListener('offline', updatePill);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && tokenOk() && pending()) syncNow(false); });
+
+/* =====================================================================
+   9. RÉGLAGES & SAUVEGARDE MANUELLE
+   ===================================================================== */
+function openSettings() {
+  dialog(`<h3>⚙ Réglages</h3>
+    <div class="stack">
+      <label class="f">Nom de l'enseignant (pré-rempli sur les grilles)<input id="sProf" value="${esc(S.prof)}"></label>
+      <div class="grid2">
+        <label class="f">Établissement<input id="sEtab" value="${esc(S.etab)}"></label>
+        <label class="f">Académie<input id="sAcad" value="${esc(S.acad)}"></label>
+      </div>
+      <label class="f">Session<input id="sSess" value="${esc(S.session)}"></label>
+    </div>
+    <hr>
+    <h3>☁ Synchronisation Google Drive</h3>
+    <p class="mut" style="font-size:14px">Collez l'« ID client OAuth » Google (voir le guide d'installation). Les grilles sont alors enregistrées dans votre Drive, dossier « ${FOLDER} », et partagées entre vos appareils.</p>
+    <label class="f">ID client Google<input id="sCid" value="${esc(S.clientId)}" placeholder="xxxxxxxx.apps.googleusercontent.com" autocomplete="off"></label>
+    <div class="dlg-actions row" style="justify-content:space-between">
+      <button class="btn ghost" data-close>Fermer</button>
+      <button class="btn primary" id="sSave">Enregistrer${S.clientId ? '' : ''}</button>
+    </div>`, d => {
+    $('#sSave').onclick = () => {
+      S.prof = $('#sProf').value.trim(); S.etab = $('#sEtab').value.trim() || 'Lycée Nelson Mandela'; S.acad = $('#sAcad').value.trim() || 'Versailles'; S.session = $('#sSess').value.trim() || '2026-2027';
+      const cid = $('#sCid').value.trim();
+      if (cid !== S.clientId) { S.clientId = cid; S.folderId = S.fileId = ''; S.lastSync = 0; token = null; sessionStorage.removeItem('gtok'); }
+      saveS(); d.close(); updatePill(); toast('Réglages enregistrés');
+      if (S.clientId) syncNow(true);
+    };
+  });
+}
+$('#btnSettings').onclick = openSettings;
+$('#btnBackup').onclick = () => {
+  dialog(`<h3>💾 Sauvegarde / Restauration</h3>
+    <p>Sans connexion Drive configurée, pensez à faire régulièrement une sauvegarde et à la déposer dans votre Drive.</p>
+    <div class="dlg-actions">
+      <button class="btn primary big" id="bkOut">⬇ Créer une sauvegarde (.json)</button>
+      <label class="btn big" style="display:flex;align-items:center;justify-content:center;cursor:pointer">⬆ Restaurer / fusionner une sauvegarde<input type="file" id="bkIn" accept=".json,application/json" hidden></label>
+      <button class="btn ghost" data-close>Fermer</button>
+    </div>`, d => {
+    $('#bkOut').onclick = async () => {
+      const blob = new Blob([JSON.stringify({ app: 'livrets-pfmp-tmspc', version: 1, savedAt: Date.now(), records: DB.records })], { type: 'application/json' });
+      const name = `Sauvegarde_livrets_PFMP_${today()}.json`;
+      d.close(); exportChoiceJson(blob, name);
+    };
+    $('#bkIn').onchange = async e => {
+      const f = e.target.files[0]; if (!f) return;
+      try { const data = JSON.parse(await f.text()); if (!data.records) throw 0; const n = mergeIn(data); renderList(); updatePill(); scheduleSync(); d.close(); toast(`✓ ${n} grille(s) importée(s) ou mise(s) à jour`); }
+      catch (err) { toast('Fichier de sauvegarde invalide.'); }
+    };
+  });
+};
+async function exportChoiceJson(blob, name) {
+  const file = new File([blob], name, { type: 'application/json' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    dialog(`<h3>Sauvegarde prête</h3><div class="dlg-actions"><button class="btn primary big" id="jSh">📤 Enregistrer dans Drive / Fichiers…</button><button class="btn big" id="jDl">⬇ Télécharger</button><button class="btn ghost" data-close>Fermer</button></div>`, d => {
+      $('#jSh').onclick = async () => { try { await navigator.share({ files: [file], title: name }); d.close(); } catch (e) { } };
+      $('#jDl').onclick = () => { download(blob, name); d.close(); };
+    });
+  } else download(blob, name);
+}
+
+/* =====================================================================
+   10. DÉMARRAGE
+   ===================================================================== */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
+if (navigator.storage?.persist) navigator.storage.persist().catch(() => { });
+show('home'); updatePill();
+if (tokenOk() && navigator.onLine) syncNow(false);
+</script>
+</body>
+</html>
